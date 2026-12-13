@@ -1,0 +1,242 @@
+{
+  "info": {
+    "name": "banqueWSREST - Ghada Ajmi",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Partie A - Jersey (JAX-RS)",
+      "item": [
+        {
+          "name": "Liste des comptes (JSON)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/jaxrs/banque/comptes"
+            }
+          }
+        },
+        {
+          "name": "Liste des comptes (XML)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/xml"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/jaxrs/banque/comptes"
+            }
+          }
+        },
+        {
+          "name": "Compte par id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/jaxrs/banque/comptes/1"
+            }
+          }
+        },
+        {
+          "name": "Ajouter un compte",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/jaxrs/banque/comptes"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"solde\": 2750.0,\n  \"dateCreation\": \"2026-12-01\",\n  \"type\": \"EPARGNE\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Supprimer un compte",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/jaxrs/banque/comptes/3"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Partie B - Spring MVC (RestController)",
+      "item": [
+        {
+          "name": "Liste des comptes (JSON)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/banque/comptes"
+            }
+          }
+        },
+        {
+          "name": "Liste des comptes (XML)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/xml"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/banque/comptes"
+            }
+          }
+        },
+        {
+          "name": "Compte par id (XML)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/xml"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/banque/comptes/2"
+            }
+          }
+        },
+        {
+          "name": "Ajouter un compte",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/banque/comptes"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"solde\": 2750.0,\n  \"dateCreation\": \"2026-12-01\",\n  \"type\": \"EPARGNE\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Modifier un compte",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/banque/comptes/1"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"solde\": 5000.0,\n  \"dateCreation\": \"2026-11-15\",\n  \"type\": \"COURANT\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Supprimer un compte",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/banque/comptes/4"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Partie C - Spring Data REST",
+      "item": [
+        {
+          "name": "Ressource comptes (HATEOAS)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/hal+json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/comptes"
+            }
+          }
+        },
+        {
+          "name": "Compte 1",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/hal+json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/comptes/1"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

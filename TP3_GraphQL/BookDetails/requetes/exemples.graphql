@@ -1,0 +1,39 @@
+# A tester dans GraphiQL : http://localhost:8083/graphiql
+
+query livre {
+  bookById(id: "book-1") {
+    id
+    name
+    pageCount
+    author { firstName lastName }
+    category { libelle }
+  }
+}
+
+query tousLesLivres {
+  books { id name author { lastName } }
+}
+
+query auteurAvecSesLivres {
+  authorById(id: "author-1") {
+    firstName
+    lastName
+    books { name pageCount }
+  }
+}
+
+query livresParCategorie {
+  booksByCategory(categoryId: "cat-1") { name }
+}
+
+mutation ajouterLivre {
+  addBook(input: {name: "Le Mythe de Sisyphe", pageCount: 187, authorId: "author-1", categoryId: "cat-1"}) {
+    id
+    name
+    author { lastName }
+  }
+}
+
+mutation supprimerLivre {
+  deleteBook(id: "book-5")
+}

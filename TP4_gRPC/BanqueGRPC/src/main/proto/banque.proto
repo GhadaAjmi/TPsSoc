@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+option java_package = "tn.enicarthage.grpc.stub";
+option java_outer_classname = "Banque";
+
+service BanqueService {
+  // modele unaire
+  rpc convert (ConvertRequest) returns (ConvertResponse);
+  // server streaming
+  rpc getCurrencyStream (ConvertRequest) returns (stream ConvertResponse);
+  // client streaming
+  rpc performStream (stream ConvertRequest) returns (ConvertResponse);
+  // streaming bidirectionnel
+  rpc fullCurrencyStream (stream ConvertRequest) returns (stream ConvertResponse);
+}
+
+message ConvertRequest {
+  string currencyFrom = 1;
+  string currencyTo = 2;
+  double amount = 3;
+}
+
+message ConvertResponse {
+  string currencyFrom = 1;
+  string currencyTo = 2;
+  double amount = 3;
+  double result = 4;
+}

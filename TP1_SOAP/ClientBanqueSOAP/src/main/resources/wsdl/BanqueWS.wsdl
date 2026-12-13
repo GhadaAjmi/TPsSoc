@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:tns="http://ws.banque.tn/"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+             xmlns="http://schemas.xmlsoap.org/wsdl/"
+             targetNamespace="http://ws.banque.tn/" name="BanqueWS">
+    <types>
+        <xsd:schema version="1.0" targetNamespace="http://ws.banque.tn/">
+            <xsd:element name="compte" type="tns:compte"/>
+            <xsd:element name="convert" type="tns:convert"/>
+            <xsd:element name="convertResponse" type="tns:convertResponse"/>
+            <xsd:element name="getCompte" type="tns:getCompte"/>
+            <xsd:element name="getCompteResponse" type="tns:getCompteResponse"/>
+            <xsd:element name="getComptes" type="tns:getComptes"/>
+            <xsd:element name="getComptesResponse" type="tns:getComptesResponse"/>
+
+            <xsd:complexType name="compte">
+                <xsd:sequence>
+                    <xsd:element name="code" type="xsd:int"/>
+                    <xsd:element name="solde" type="xsd:double"/>
+                    <xsd:element name="dateCreation" type="xsd:dateTime" minOccurs="0"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="convert">
+                <xsd:sequence>
+                    <xsd:element name="montant" type="xsd:double"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="convertResponse">
+                <xsd:sequence>
+                    <xsd:element name="return" type="xsd:double"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="getCompte">
+                <xsd:sequence>
+                    <xsd:element name="code" type="xsd:int"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="getCompteResponse">
+                <xsd:sequence>
+                    <xsd:element name="return" type="tns:compte" minOccurs="0"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="getComptes">
+                <xsd:sequence/>
+            </xsd:complexType>
+            <xsd:complexType name="getComptesResponse">
+                <xsd:sequence>
+                    <xsd:element name="return" type="tns:compte" minOccurs="0" maxOccurs="unbounded"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:schema>
+    </types>
+
+    <message name="convert">
+        <part name="parameters" element="tns:convert"/>
+    </message>
+    <message name="convertResponse">
+        <part name="parameters" element="tns:convertResponse"/>
+    </message>
+    <message name="getCompte">
+        <part name="parameters" element="tns:getCompte"/>
+    </message>
+    <message name="getCompteResponse">
+        <part name="parameters" element="tns:getCompteResponse"/>
+    </message>
+    <message name="getComptes">
+        <part name="parameters" element="tns:getComptes"/>
+    </message>
+    <message name="getComptesResponse">
+        <part name="parameters" element="tns:getComptesResponse"/>
+    </message>
+
+    <portType name="BanqueService">
+        <operation name="convert">
+            <input wsam:Action="http://ws.banque.tn/BanqueService/convertRequest" message="tns:convert"/>
+            <output wsam:Action="http://ws.banque.tn/BanqueService/convertResponse" message="tns:convertResponse"/>
+        </operation>
+        <operation name="getCompte">
+            <input wsam:Action="http://ws.banque.tn/BanqueService/getCompteRequest" message="tns:getCompte"/>
+            <output wsam:Action="http://ws.banque.tn/BanqueService/getCompteResponse" message="tns:getCompteResponse"/>
+        </operation>
+        <operation name="getComptes">
+            <input wsam:Action="http://ws.banque.tn/BanqueService/getComptesRequest" message="tns:getComptes"/>
+            <output wsam:Action="http://ws.banque.tn/BanqueService/getComptesResponse" message="tns:getComptesResponse"/>
+        </operation>
+    </portType>
+
+    <binding name="BanqueServicePortBinding" type="tns:BanqueService">
+        <soap:binding transport="http://schemas.xmlsoap.org/soap/http" style="document"/>
+        <operation name="convert">
+            <soap:operation soapAction=""/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+        </operation>
+        <operation name="getCompte">
+            <soap:operation soapAction=""/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+        </operation>
+        <operation name="getComptes">
+            <soap:operation soapAction=""/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+        </operation>
+    </binding>
+
+    <service name="BanqueWS">
+        <port name="BanqueServicePort" binding="tns:BanqueServicePortBinding">
+            <soap:address location="http://localhost:8081/BanqueWS"/>
+        </port>
+    </service>
+</definitions>
